@@ -614,6 +614,28 @@
       font-size: 12px;
       display: none;
     }
+    .agenda-more-link-wrap {
+      margin-top: 12px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .agenda-more-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1d4ed8;
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 8px;
+      transition: background-color .2s ease, color .2s ease, transform .2s ease;
+    }
+    .agenda-more-link:hover {
+      background: #eff6ff;
+      color: #1e40af;
+      transform: translateY(-1px);
+    }
 
     /* Footer baru — terang */
     .footer-new {
@@ -1038,7 +1060,7 @@
         <div class="agenda-legend">
           <span class="agenda-leg"><i style="background:#e53935"></i>Kurikulum</span>
           <span class="agenda-leg"><i style="background:#1e88e5"></i>Kesiswaan</span>
-          <span class="agenda-leg"><i style="background:#43a047"></i>Humas</span>
+          <span class="agenda-leg"><i style="background:#43a047"></i>Hubinmas</span>
           <span class="agenda-leg"><i style="background:#fdd835"></i>Sarpras</span>
           <span class="agenda-leg"><i style="background:#fb8c00"></i>Bagian Lain</span>
         </div>
@@ -1060,6 +1082,11 @@
           </table>
         </div>
         <div id="agendaBulanError" class="agenda-error"></div>
+        <div class="agenda-more-link-wrap">
+          <a class="agenda-more-link" href="https://kurikulum.smknuta.web.id/agenda-sekolah/" target="_blank" rel="noopener noreferrer">
+            Lihat agenda sekolah lebih detail <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
       </div>
     </section>
 
