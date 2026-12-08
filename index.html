@@ -491,6 +491,130 @@
       line-height: 1.45;
     }
 
+    /* Kalender kegiatan embed */
+    .agenda-embed {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 28px -22px rgba(15, 23, 42, 0.35);
+    }
+    .agenda-embed-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .agenda-embed-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #3b82f6, #4f46e5);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 20px -10px rgba(59, 130, 246, 0.7);
+      flex-shrink: 0;
+    }
+    .agenda-embed-title {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+    .agenda-embed-sub {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: #64748b;
+    }
+    .agenda-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #e8edf3;
+      border-radius: 10px;
+    }
+    .agenda-leg {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+    }
+    .agenda-leg i {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      display: inline-block;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.06);
+    }
+    .agenda-table-wrap {
+      overflow-x: auto;
+      border: 1px solid #e5eaf1;
+      border-radius: 12px;
+      background: #fff;
+    }
+    .agenda-table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13px;
+    }
+    .agenda-table th {
+      background: #f3f7fb;
+      color: #334155;
+      text-align: left;
+      padding: 11px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      border-bottom: 1px solid #dfe7f0;
+      white-space: nowrap;
+    }
+    .agenda-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #eef2f6;
+      color: #334155;
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .agenda-table tbody tr:hover { background: #f8fafc; }
+    .agenda-table tbody tr:last-child td { border-bottom: none; }
+    .agenda-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0,0,0,.12);
+    }
+    .agenda-empty {
+      text-align: center;
+      color: #64748b;
+      padding: 18px 12px !important;
+      font-style: italic;
+      background: #fafbfd;
+    }
+    .agenda-error {
+      margin-top: 10px;
+      color: #b91c1c;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      display: none;
+    }
+
     /* Footer baru — terang */
     .footer-new {
       background: #ffffff;
@@ -902,6 +1026,43 @@
       </div>
     </section>
 
+    <!-- KALENDER KEGIATAN BULAN INI -->
+    <section class="mt-6 enter-section enter-section-4">
+      <div class="agenda-embed">
+        <div class="agenda-embed-head">
+          <div class="min-w-0">
+            <h2 class="agenda-embed-title" id="agendaBulanJudul">Daftar Kegiatan Bulan Berjalan</h2>
+          </div>
+        </div>
+
+        <div class="agenda-legend">
+          <span class="agenda-leg"><i style="background:#e53935"></i>Kurikulum</span>
+          <span class="agenda-leg"><i style="background:#1e88e5"></i>Kesiswaan</span>
+          <span class="agenda-leg"><i style="background:#43a047"></i>Humas</span>
+          <span class="agenda-leg"><i style="background:#fdd835"></i>Sarpras</span>
+          <span class="agenda-leg"><i style="background:#fb8c00"></i>Bagian Lain</span>
+        </div>
+
+        <div class="agenda-table-wrap">
+          <table class="agenda-table">
+            <thead>
+              <tr>
+                <th style="width:52px;">No</th>
+                <th style="width:180px;">Tanggal</th>
+                <th style="width:130px;">Kategori</th>
+                <th>Jenis Kegiatan</th>
+                <th>Bentuk Kegiatan</th>
+              </tr>
+            </thead>
+            <tbody id="agendaBulanBody">
+              <tr><td colspan="5" class="agenda-empty">Memuat...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="agendaBulanError" class="agenda-error"></div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ═══════════════════════════════════════════
@@ -1067,6 +1228,58 @@
       }
     });
 
+    function formatTanggalAgenda(iso) {
+      const p = String(iso || '').split('-');
+      if (p.length !== 3) return iso || '';
+      return p[2] + '/' + p[1] + '/' + p[0];
+    }
+    function escAgenda(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+    async function muatAgendaBulanHome() {
+      const judul = document.getElementById('agendaBulanJudul');
+      const tbody = document.getElementById('agendaBulanBody');
+      const error = document.getElementById('agendaBulanError');
+      if (!judul || !tbody || !error) return;
+
+      error.style.display = 'none';
+      error.textContent = '';
+      try {
+        const res = await fetch('https://kurikulum.smknuta.web.id/agenda-sekolah/kegiatan_bulan_data.php', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const rows = Array.isArray(data.kegiatan) ? data.kegiatan : [];
+        judul.textContent = data.judul || 'Daftar Kegiatan Bulan Berjalan';
+
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="5" class="agenda-empty">Belum ada kegiatan pada bulan ini.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = rows.map((item, i) => {
+          const tanggal = formatTanggalAgenda(item.tanggal_mulai) + ' s/d ' + formatTanggalAgenda(item.tanggal_selesai);
+          const warna = escAgenda(item.warna || '#9e9e9e');
+          const label = escAgenda(item.kategori_label || item.kategori || '-');
+          return '<tr>' +
+            '<td style="text-align:center;">' + (i + 1) + '</td>' +
+            '<td style="white-space:nowrap;">' + escAgenda(tanggal) + '</td>' +
+            '<td><span class="agenda-badge" style="background:' + warna + ';">' + label + '</span></td>' +
+            '<td>' + escAgenda(item.jenis_kegiatan) + '</td>' +
+            '<td>' + escAgenda(item.bentuk_kegiatan) + '</td>' +
+          '</tr>';
+        }).join('');
+      } catch (e) {
+        tbody.innerHTML = '<tr><td colspan="5" class="agenda-empty">Data tidak bisa dimuat.</td></tr>';
+        error.style.display = 'block';
+        error.textContent = 'Gagal memuat data kegiatan. Pastikan endpoint agenda-sekolah bisa diakses.';
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.lcard').forEach(card => {
         card.addEventListener('mousemove', (e) => {
@@ -1075,6 +1288,7 @@
           card.style.setProperty('--my', `${e.clientY - r.top}px`);
         });
       });
+      muatAgendaBulanHome();
     });
   </script>
 </body>
